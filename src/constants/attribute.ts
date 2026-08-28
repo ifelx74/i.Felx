@@ -70,7 +70,7 @@ export const attributes: Attribute = [
         label: "shadcn-ui",
         url: "https://shadcn.com/",
         description:
-          "if you hate on it, c'mon just give it a try. probably the easiest and most flexible UI library that i've ever used",
+          "probably the easiest and most flexible UI library that i've ever used",
       },
     ],
   },
