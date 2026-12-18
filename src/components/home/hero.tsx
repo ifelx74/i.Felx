@@ -27,7 +27,7 @@ export default function HeroSection() {
         </div>
         <span className="flex flex-col *:transition-all lg:pb-64">
           <h1 className="font-medium font-montreal text-3xl sm:text-4xl lg:text-[2.5rem] lg:leading-14">
-            Hows it goin', I'm Felix 👋
+            How&apos;s it going? I&apos;m Felix
           </h1>
           <p className="max-w-112.5 text-xs leading-4 sm:text-sm lg:text-base lg:leading-5">
             a software developer with a passion for building and exploring new

@@ -20,9 +20,8 @@ export default function WorkPage() {
             <div className="mx-10 mt-12 flex h-full flex-col gap-4">
               <h2 className="text-2xl md:text-4xl">My employment history</h2>
               <p className="max-w-2xl text-sm md:text-base">
-                I have been fortunate to work with some amazing companies and
-                teams throughout my career. Here is a brief overview of my
-                professional journey.
+                Here is an overview of the companies and teams I have worked
+                with.
               </p>
             </div>
           </div>

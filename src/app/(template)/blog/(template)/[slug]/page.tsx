@@ -90,10 +90,8 @@ export default async function Page(props: PageProps<"/blog/[slug]">) {
         <div className="prose dark:prose-invert mx-auto min-w-0 flex-1">
           {page.data.tags?.includes("personal-opinion") && (
             <p className="mt-8 rounded-md border-yellow-500 border-l-4 bg-yellow-300/50 p-4 text-xs md:text-sm">
-              ⚠️ <strong>Personal Opinion:</strong> The views expressed in this
-              blog post are solely my own and do not represent the opinions of
-              any organization or entity I may be affiliated with. And remember,
-              you can always disagree with me!
+              <strong>Personal opinion.</strong> These views are my own and do
+              not represent my employer. You can disagree with me.
             </p>
           )}
           <InlineTOC items={filteredToc} className="mt-2 mb-4" />

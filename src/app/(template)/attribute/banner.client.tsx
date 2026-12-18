@@ -46,14 +46,13 @@ export function HeaderBanner() {
         )}
         <div className="absolute top-0 right-0 bottom-0 left-0 z-10 h-full w-full text-white mix-blend-difference">
           <div className="mx-10 mt-12 flex h-full flex-col">
-            <h2 className="text-2xl md:text-4xl">attributes.</h2>
+            <h2 className="text-2xl md:text-4xl">Attributes</h2>
             <p className="max-w-2xl text-sm md:text-base">
-              i have to come clean about this portfolio. it's not my design nor
-              fully developed by me. it's a template that attracted me with its
-              unique layout and simplicity. while the design may not be entirely
-              original, the content and the way i present myself through it is
-              authentically me. hope you enjoy exploring it as much as i enjoyed
-              putting it together.
+              I have to be honest about this portfolio. I did not design it from
+              scratch. I started from an existing template because I liked its
+              layout and simplicity. while the design is not original, the
+              writing and the projects on it are mine. I hope you enjoy reading
+              it.
             </p>
           </div>
         </div>

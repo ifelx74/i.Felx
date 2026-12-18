@@ -8,14 +8,14 @@ export function createMetadataBlog(override: Metadata): Metadata {
       description: override.description ?? undefined,
       url: "https://ifelx.pages.dev",
       images: "/banner.png", // Default image for blog posts
-      siteName: "I.felx's blog.",
+      siteName: "i.Felx's Blog",
       ...override.openGraph,
     },
     alternates: {
       types: {
         "application/rss+xml": [
           {
-            title: "I.felx's Blog",
+            title: "i.Felx's Blog",
             url: "https://ifelx.pages.dev/blog/rss.xml",
           },
         ],

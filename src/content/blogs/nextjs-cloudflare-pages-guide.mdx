@@ -1,54 +1,51 @@
 ---
 title: Building and Deploying a Next.js Portfolio on Cloudflare Pages
-description: How I built my portfolio with Next.js and deployed it on Cloudflare Pages, and why you should consider doing the same for your projects.
+description: How I built my portfolio with Next.js and deployed it on Cloudflare Pages.
 createdAt: 2026-04-27
 author: Felix Ng
 tags: [guides, nextjs, cloudflare, deployment]
 ---
 
-Funny how developers can build and maintain systems used by thousands to millions of users. Yet when it comes to our own side projects, they often left unfinished. That discipline and consistency somehow disappear, right.
+Developers build and maintain systems for thousands or millions of users, yet we often leave our own side projects unfinished. That discipline disappears when working on our own stuff, right?
 
-I'm no exception to this. But I never had a proper one. So I thought to myself: why not build a real one (for fun) - start with a simple porfolio to showcase my work and share my thoughts?
+I am no exception, and I had never finished a proper side project. So I decided to build a simple portfolio for fun to list my work and publish my writing.
 
-## TL;DR
+## Summary
 
-This post explains how I built my portfolio with Next.js and Cloudflare Pages.
+This post explains how I built my portfolio with Next.js and deployed it on Cloudflare Pages.
 
-- I started with the goal of building a portfolio that could showcase my work and give me a place to share my thoughts.
-- I chose Next.js because I wanted to try it for a personal project and pair it with a design I liked.
-- I chose Cloudflare Pages because it offers a generous free tier, simple GitHub integration, and strong global performance.
-- The setup works best when the site only needs static pages, since Cloudflare Pages does not support Node.js server features in this deployment model.
-- To make Next.js compatible, I set `output: "export"` and disabled built-in image optimization with `images.unoptimized = true`.
-- After configuring the build settings, I connected the Git repository, selected the static export preset, and deployed the site to Cloudflare’s CDN.
-- The main takeaway is that building and shipping your own portfolio is a practical way to showcase your work, learn, and create a home for your writing and projects.
+- I built this portfolio to list my work and publish blog posts.
+- I chose Next.js because I wanted to try it on a personal project and use Fumadocs UI.
+- I chose Cloudflare Pages for its free tier, GitHub integration, and global CDN.
+- Static export on Cloudflare Pages works when the site only needs static pages, without Node.js server features.
+- In `next.config.ts`, I set `output: "export"` and `images: { unoptimized: true }`.
+- In Cloudflare Pages, I connected the Git repository, chose the static export preset, and deployed to the CDN.
 
 # Why Next.js and Cloudflare Pages?
 
-Simply because it's free. (Yeah, I'm cheap 😅.) One very important thing about this combination is that you can only serve static pages. That means there are some unsupported features that require a Node.js server or dynamic logic. For more details about the static export limitations, I highly recommend checking out the official Next.js documentation on [Static HTML Export](https://nextjs.org/docs/pages/guides/static-exports).
+Hosting static pages here costs $0. This setup serves static HTML files only, so features that need a Node.js server or dynamic server logic are unsupported. Read the Next.js documentation on [Static HTML Export](https://nextjs.org/docs/pages/guides/static-exports) for the full list of limits.
 
-But if you only need to serve static pages, which is the case for my portfolio, I don't need any of these features, and I can easily work around them by fetching data from external APIs or using client-side rendering. So it's a perfect fit for my portfolio.
+My portfolio only needs static pages, so I do not need server features. For anything dynamic, I can fetch data from external APIs or render it on the client.
 
-## Next.js?
+## Why Next.js?
 
-At first, I choose Astro since I already have experience with it, but I want to try out something that I always hate on, which is Next.js and just because Fumadocs UI looks so good.
+I used Astro before, but I wanted to try Next.js, which I had avoided, mostly because I liked the look of Fumadocs UI.
 
-## Cloudflare Pages?
+## Why Cloudflare Pages?
 
-GitHub Pages is a great option for hosting static sites, but it has some limitations that I find frustrating and restrictive. Maybe I'll do the comparison in the future, but for now, I just want to say that it doesn't fit me very well, especially when it comes to the performance and reliability Cloudflare offers.
+GitHub Pages works for static sites, but its performance and limits do not fit my needs. Cloudflare Pages gives me a free tier, fast GitHub setup, and a global CDN, so I chose it over GitHub Pages.
 
-Cloudflare Pages offers a very generous free tier, and it's super easy to set up with GitHub. Plus, Cloudflare's global CDN ensures that my portfolio loads quickly for visitors around the world. After some consideration, I decided to go with Cloudflare Pages over GitHub Pages for better performance and reliability.
+# Getting started
 
-# Getting Started
+Start by creating a Next.js app using the official Next.js documentation or a starter template like Fumadocs UI.
 
-To get started, you need to build your own portfolio. You can follow the official Next.js documentation to create a new Next.js app, or you can use a starter template like Fumadocs UI to speed up the development process.
+I used [hexxa's](https://github.com/hexaaagon) open-source personal website as a starting point. I copied most of the layout and styles from his repository, then changed them to fit my content.
 
-For me, I found a very good template to start with as the foundation of my portfolio. Thank you [hexxa](https://github.com/hexaaagon) for open-sourcing his personal website. I copied most of the layout and styles from his project, then built and customized it to fit my personal vibe and style.
+# Configuration before deployment
 
-# Configuration before Deployment
+Before deploying to Cloudflare Pages, update `next.config.ts` for static export.
 
-With a normal Next.js setup, you need some configuration in your `next.config.js` to make sure it works properly with Cloudflare Pages. Here are some of the things that need to be configured:
-
-- Set the `output` to `export` to enable static export mode.
+- Set `output` to `"export"` to enable static export mode.
 
 ```ts title="next.config.ts"
 /**
@@ -63,7 +60,7 @@ const config: NextConfig = {
 };
 ```
 
-- Image optimization: You need to configure `images`, since the default Next.js image optimization is not supported in static export mode. I decided to disable image optimization for simplicity. [Check this out](https://nextjs.org/docs/pages/guides/static-exports#image-optimization) for custom image optimization options.
+- Disable default image optimization in `images`, because static export mode does not support it. See the [Next.js image optimization docs](https://nextjs.org/docs/pages/guides/static-exports#image-optimization) if you need custom loaders.
 
 ```ts title="next.config.ts"
 /**
@@ -77,53 +74,49 @@ const config: NextConfig = {
 };
 ```
 
-Alright, I think we all good now, you can push your code to GitHub and move on to the next step now.
+Once those two options are in place, push your code to GitHub.
 
 # Deploying to Cloudflare Pages
 
-First, you need a cloudflare account, if you don't have one, head to [Cloudflare Pages](https://pages.cloudflare.com/sign-up) and sign up.
+First, create an account on [Cloudflare Pages](https://pages.cloudflare.com/sign-up) if you do not have one.
 
-Once you have an account, you can create a new project. On the dashboard sidebar, follow:
-
-`Compute` > `Workers & Pages` > Click on `Create application` > Then, you can connect your Github (if you haven't connected yet)
+In the dashboard sidebar, open Compute, then Workers & Pages, click Create application, and connect your GitHub account.
 
 ![Create Cloudflare Pages Project](/images/blogs/nextjs-cloudflare-pages-guide/new-application.png)
 
-Since we only want to deploy a static site, we can click on `Get Started` under the options card. Or simply go to `https://dash.cloudflare.com/[your-account-id]/workers-and-pages/create/pages` to create a new Pages project.
+Since we are deploying a static site, click Get Started under Pages, or open `https://dash.cloudflare.com/[your-account-id]/workers-and-pages/create/pages`.
 
 ![Create Cloudflare Pages Project](/images/blogs/nextjs-cloudflare-pages-guide/new-cloudflare-pages.png)
 
-We gonna choose the `Import an existing Git repository` option, and then select the repository that contains your Next.js portfolio code.
+Select Import an existing Git repository, then pick the repository with your Next.js portfolio.
 
-In `Set up builds and deployments` step, cloudflare will automatically detect that it's a Next.js project and pre-fill the build settings for you. You just need to make sure the settings are correct:
+In the Set up builds and deployments step, Cloudflare detects Next.js and fills in the build settings. Verify these values:
 
-- Framework preset: `Next.js (Static HTML Export)` Once selected, the rest of the settings will be auto-filled for you.
+- Framework preset: `Next.js (Static HTML Export)`. Selecting this fills in the rest.
 - Build command: `npx next build`
-- Build output directory: `out` (or `dist` if you changed the `distDir` in your `next.config.js`)
+- Build output directory: `out`, or `dist` if you changed `distDir` in `next.config.ts`.
 
-Now you can click on `Save and Deploy` to start the deployment process. Cloudflare will clone your repository, install dependencies, build your Next.js app, and deploy it to their global CDN. The whole process usually takes a few minutes.
+Click Save and Deploy. Cloudflare clones the repository, installs dependencies, builds the app, and deploys it to its CDN in a few minutes.
 
 ![Build Settings](/images/blogs/nextjs-cloudflare-pages-guide/build-setup.png)
 
-<Callout title="Important Note">
-  Project name going to be part of your website URL, so choose it wisely. For
-  example, if you name your project `my-portfolio`, your website will be
-  deployed to `https://my-portfolio.pages.dev`. You can change the project name
-  later or add your custom domain, but it's better to choose a good name from
-  the start.
+<Callout title="Important note">
+  The project name becomes part of your URL. For example, a project named
+  `my-portfolio` deploys to `https://my-portfolio.pages.dev`. You can add a
+  custom domain later, so pick a clean project name from the start.
 </Callout>
 
-Once the deployment is complete, you can visit your new portfolio website at the provided URL. You can also manage your deployments, view logs, and configure settings from the Cloudflare Pages dashboard.
+Once the deployment finishes, open the generated URL to view your site, or check build logs and settings in the Cloudflare Pages dashboard.
 
 # What I gained from this experience
 
-- **Full Control** - All the source code is fully controlled by me, and I can customize it to fit my needs and preferences. If I want all the features that Nextjs offers, I can try out Cloudflare Workers that run on the edge(but that's a story for another day).
-- **Cost-Effective** - Monthly cost is _$0/month_. Domain registration is the only cost if I decide to use one.
-- **Performance** - Cloudflare's global CDN ensures that my portfolio loads quickly for visitors around the world, providing a great user experience.
-- **Learning Experience** - This is the first time I use this combination of technologies, and the first time I deploy a website using cloud provider. So yeah, I learned a lot.
+- **Full control.** I own the source code and can change any part of it. If I ever need Next.js server features, I can move to Cloudflare Workers later.
+- **Zero hosting cost.** Hosting costs $0 per month. The only cost would be a custom domain.
+- **Global CDN.** Cloudflare serves the static files from edge locations worldwide.
+- **First cloud deployment.** This was my first time pairing Next.js with Cloudflare Pages and deploying a site through a cloud provider.
 
-# Takeaways and Final Thoughts
+# Next steps
 
-If you're just a beginner or even an experienced developer, I always encourage you to build you own portfolio and deploy it to the web. It's a great way to showcase your work, share your thoughts, and learn new technologies in the process. Plus, it's a fun project that you can customize and make it as your own space on the internet.
+If you have been putting off a personal site, start with a small static build and ship it.
 
-The source code of my portfolio is open-sourced and available on [GitHub](https://github.com/quangnguyenswe/i.Felx), feel free to check it out and use it as a reference for your own portfolio. If you have any questions or suggestions, don't hesitate to reach out to me. I'm always happy to help and share my knowledge with the community.
+The source code for this portfolio is open source on [GitHub](https://github.com/quangnguyenswe/i.Felx). Open an issue or reach out if you have questions.

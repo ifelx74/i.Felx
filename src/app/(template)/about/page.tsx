@@ -29,17 +29,15 @@ export default function AboutPage() {
           </div>
           <div className="md:mr-8 xl:max-w-3/5">
             <span className="relative">
-              <h4 className="font-medium text-xl">hey there, felix's here.</h4>
+              <h4 className="font-medium text-xl">hey there, Felix's here.</h4>
               <div className="absolute bottom-0 h-4 w-full bg-linear-to-b from-transparent to-background/60"></div>
             </span>
             <div className="text-sm leading-relaxed md:text-base">
-              I started my programming journey when I was around 14 years old as
-              a subject in school, which does not sound very exciting as Math or
-              Science at that time. But later on in high school, I was impressed
-              by how a website was built by few lines of HTML and CSS, and it
-              opened the new world of programming to me. Since then, I have been
-              learning and exploring different aspects of programming, systems,
-              and software development in general.
+              I started learning programming around age 14 as a school subject.
+              At the time, it did not sound as exciting as math or science.
+              Later in high school, I saw how a few lines of HTML and CSS could
+              build a website, and that got me hooked. Since then, I have been
+              learning about programming, systems, and software development.
             </div>
           </div>
         </div>
@@ -55,8 +53,8 @@ export default function AboutPage() {
               <div className="absolute bottom-0 h-4 w-full bg-linear-to-b from-transparent to-background/60"></div>
             </span>
             <div className="text-sm leading-relaxed md:text-base">
-              I am currently a software engineer, focused on building solutions
-              that genuinely improve people's lives. I'm always looking for new
+              I am currently a software engineer focused on building software
+              that solves real problems for users. I'm always looking for new
               challenges and opportunities to learn and grow as a developer, and
               I am excited to see how the future holds for me in this field.
             </div>
@@ -82,7 +80,7 @@ export default function AboutPage() {
           <div className="w-full px-4 py-12">
             <span className="relative">
               <h2 className="mb-6 text-center font-medium text-4xl">
-                Companies worked so far
+                Companies I&apos;ve worked at
               </h2>
               <div className="absolute bottom-0 h-8 w-full bg-linear-to-b from-transparent to-background/40"></div>
             </span>
@@ -102,7 +100,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <section className="flex flex-col items-center justify-center pt-6">
-              <p>check out what I've been done there</p>
+              <p>Check out what I have done there.</p>
               <Link
                 href="/work"
                 className="font-mono text-blue-600 hover:underline dark:text-blue-400"

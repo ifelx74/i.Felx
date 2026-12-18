@@ -1,6 +1,6 @@
 ---
-title: "Adding New Blog Posts: A Comprehensive Guide"
-description: "Just some quick rules and guidelines for me to follow when creating new blog in this site"
+title: "Adding New Blog Posts: A Reference Guide"
+description: "Rules and guidelines for creating new blog posts on this site"
 author: "Felix Ng"
 createdAt: 2026-04-16
 tags: ["personal", "guide"]
@@ -9,108 +9,105 @@ image:
   description: Photo by <a class="underline" href="https://www.pexels.com/photo/brown-wooden-desk-159618/">Pixabay</a>
 ---
 
-# Complete Guide to Creating Blog Posts in Astro Boilerplate
+# Guide to creating blog posts
 
-Learn how to create compelling blog posts using the Astro Boilerplate theme with proper markdown structure, frontmatter configuration, and best practices.
+This guide covers file naming, frontmatter fields, headings, images, and formatting for posts on this site.
 
-## Quick Start Checklist
+## Quick start checklist
 
-Before you begin writing, ensure you have:
+Before you begin writing, make sure you have:
 
 - [ ] Created a new `.md` or `.mdx` file in `src/content/blogs/`
 - [ ] Added required frontmatter fields (`title`, `description`, `createdAt`)
-- [ ] Chosen appropriate tags for your content
-- [ ] Prepared any images you'll use
+- [ ] Chosen tags for the post
+- [ ] Prepared any images you plan to include
 
-## Creating Your Blog Post File
+## Creating your blog post file
 
-### File Location and Naming
+### File location and naming
 
-Create your markdown file in the `src/content/blogs/` directory. Use descriptive filenames with hyphens for separation:
+Create your markdown file in `src/content/blogs/`. Use lowercase filenames with hyphens:
 
 ```bash
 # Good examples
-src/content/blogs/getting-started-with-astro.md
-src/content/blogs/advanced-seo-techniques.md
-src/content/blogs/deployment-strategies.md
+src/content/blogs/getting-started-with-nextjs.mdx
+src/content/blogs/deployment-strategies.mdx
 
 # Avoid these
 src/content/blogs/post1.md
 src/content/blogs/My New Post.md (spaces)
 ```
 
-## Frontmatter Configuration Guide
+## Frontmatter configuration
 
-The frontmatter section controls how your post appears and behaves. Here's the complete structure based on your theme:
+The frontmatter controls post metadata and listing cards:
 
 ```yaml title="Frontmatter Example"
 ---
-title: "Your Engaging Post Title"
-description: "A compelling description that summarizes your post content"
+title: "Your Post Title"
+description: "A short summary of the post"
 author: "Your Name"
 createdAt: 2025-09-27
 image:
-  url: "https://example.com/path-to-your-image.jpg" // Recommend using og image for better SEO
-  description: "A descriptive caption for the image"
+  url: "/og/blogs/your-post-slug.png" # Use an OG image for social sharing
+  description: "Caption for the cover image"
 tags: ["tag1", "tag2", "tag3"]
 ---
 ```
 
-### Required Fields Explained
+### Required fields
 
-| Field         | Purpose                              | Example                                                                   |
-| ------------- | ------------------------------------ | ------------------------------------------------------------------------- |
-| `title`       | Main heading and browser tab title   | "Complete Guide to Astro Components"                                      |
-| `description` | Post summary for excerpts and meta   | "Learn how to build reusable components in Astro with TypeScript support" |
-| `createdAt`   | Publication date (YYYY-MM-DD format) | `2025-01-15`                                                              |
+| Field         | Purpose                              | Example                                              |
+| ------------- | ------------------------------------ | ---------------------------------------------------- |
+| `title`       | Main heading and browser tab title   | "Building a Portfolio with Next.js"                  |
+| `description` | Post summary for cards and meta tags | "How I built and deployed my site on Cloudflare"     |
+| `createdAt`   | Publication date (YYYY-MM-DD format) | `2025-01-15`                                         |
 
-## Content Structure Best Practices
+## Content structure
 
-### Heading Hierarchy
+### Heading hierarchy
 
-Use proper heading structure for accessibility and SEO:
+Keep headings nested in order for accessibility and table of contents generation:
 
 ```markdown title="Headings"
-# Post Title (automatically from frontmatter - don't repeat)
+# Post title (generated from frontmatter; do not repeat)
 
-## Main Section
+## Main section
 
 ### Subsection
 
-#### Detail Level
+#### Detail level
 ```
 
-The theme will automatically generate navigation links from your headings.
+Fumadocs generates the table of contents from your headings.
 
-### Engaging Introduction
+### Opening paragraph
 
-Start with a hook that addresses the reader's problem:
+Open with the problem the post solves or what you built:
 
 ```markdown title="Introduction"
-Are you struggling with slow page loads? In this guide, you'll discover
-5 proven techniques that reduced our site's load time by 60%.
+Are your pages loading slowly? This guide shows five changes that cut our page load time by 60%.
 ```
 
-## Working with Images
+## Working with images
 
-### Static Images
+### Static images
 
-For images, use the `public/` directory:
+Place images under `public/images/blogs/` and reference them from `/images/blogs/`:
 
 ```markdown title="Static Image"
-![Alt text](/public/images/blogs/example.jpg)
+![Alt text](/images/blogs/example.jpg)
 ```
 
-### Image Best Practices
+### Image rules
 
-- **Alt text**: Always provide descriptive alt text for accessibility
-- **File size**: Compress images using [TinyPNG](https://tinypng.com/) or similar tools
-- **Dimensions**: Use consistent aspect ratios for visual harmony
-- **Format**: Use WebP or modern formats when possible
+- **Alt text.** Describe what the image shows for screen readers.
+- **File size.** Compress large images before committing them.
+- **Dimensions.** Keep consistent aspect ratios across screenshots.
+- **Format.** Use WebP or PNG where possible.
 
-<Callout title="Tip For Open Graph Images (OG Images)">
-  Run the `generate-og-images` script to automatically create OG images for your
-  blog posts based on the post title and a default template.
+<Callout title="Generating Open Graph images">
+  Run the `generate-og-images` script to generate OG images from each post title and the default template.
   <Tabs items={['npm', 'pnpm']} defaultIndex={1}>
   <Tab value="npm">npm run generate:og</Tab>
   <Tab value="pnpm">pnpm generate:og</Tab>
@@ -118,81 +115,78 @@ For images, use the `public/` directory:
 
 </Callout>
 
-## Advanced Formatting
+## Formatting
 
-### Code Blocks with Syntax Highlighting
+### Code blocks
 
-The theme uses Shiki for beautiful code highlighting:
+Specify the language on fenced code blocks for Shiki syntax highlighting:
 
 ```markdown title="javascript"
-// Example JavaScript code
 function greetUser(name) {
-return `Hello, ${name}!`;
+  return `Hello, ${name}!`;
 }
 ```
 
-### Callout Boxes
+### Callouts
 
-Use blockquotes for important information:
+Use blockquotes or `<Callout>` components for notes and warnings:
 
-```markdown title="Pro Tip"
-> 💡 **Pro Tip:** Always test your changes in a local environment before deploying.
+```markdown title="Note"
+> **Note.** Test your changes locally before deploying.
 
-> ⚠️ **Warning:** This feature requires Astro 4.0 or higher.
+> **Warning.** Static export does not support Next.js API routes.
 ```
 
-## Content Guidelines
+## Writing guidelines
 
-### Writing Style
+### Writing style
 
-- **Use active voice**: "Configure the settings" instead of "Settings should be configured"
-- **Be conversational**: Write as if explaining to a colleague
-- **Include examples**: Show, don't just tell
-- **Break up text**: Use lists, headings, and short paragraphs
+- **Use active voice.** Write "Configure the settings" instead of "Settings should be configured."
+- **Write plain prose.** State what the code does and give concrete examples.
+- **Keep paragraphs short.** Limit paragraphs to three or four sentences and use lists where helpful.
 
-### SEO Optimization
+### SEO checks
 
-- **Keyword placement**: Include primary keywords in title, description, and first paragraph
-- **Internal linking**: Link to other relevant posts in your blog
-- **External links**: Link to authoritative sources when referencing information
-- **Image optimization**: Use descriptive filenames and alt text
+- **Keywords.** Put main terms in the title, description, and first paragraph.
+- **Links.** Link to related posts and primary documentation.
+- **Images.** Use descriptive filenames and alt text.
 
-## Quality Checklist
+## Quality checklist
 
 Before publishing, verify:
 
 - [ ] Frontmatter fields are complete and accurate
-- [ ] Headings follow proper hierarchy (H2 → H3 → H4)
+- [ ] Headings follow `H2`, then `H3`, then `H4`
 - [ ] Images have descriptive alt text
-- [ ] Code blocks specify the correct language
-- [ ] Links open correctly
-- [ ] Content is proofread for grammar and clarity
-- [ ] Tags are relevant and consistent with other posts
+- [ ] Code blocks specify the language
+- [ ] Links work
+- [ ] Spelling and grammar are checked
+- [ ] Tags match existing posts
 
-## Common Pitfalls to Avoid
+## Common mistakes
 
-❌ **Don't:**
+Avoid:
 
-- Use the same title in frontmatter and as first heading
-- Forget alt text for images
-- Make paragraphs too long (3-4 sentences max)
-- Use generic descriptions like "This post covers..."
-- Neglect mobile formatting
+- Repeating the frontmatter title as the first heading
+- Missing alt text on images
+- Long paragraphs over four sentences
+- Vague descriptions like "This post covers..."
+- Layouts that break on narrow screens
 
-✅ **Do:**
+Prefer:
 
-- Write compelling, specific titles
-- Use bullet points and numbered lists
-- Include practical examples
-- Test on different screen sizes
-- Update related posts when publishing
+- Specific, accurate titles
+- Bullet lists and numbered steps
+- Concrete code and command examples
+- Testing on desktop and mobile viewports
+- Updating related posts when publishing
 
-## Publishing Your Post
+## Publishing
 
-1. **Preview locally**: Run your development server to review formatting
-2. **Check responsiveness**: Ensure content looks good on mobile devices
-3. **Validate links**: Verify all external and internal links work
-4. **Review SEO**: Confirm title, description, and tags are optimized
-5. **Deploy**: Push your changes to trigger the build process
+1. **Preview locally.** Run the dev server and check layout and formatting.
+2. **Check mobile width.** Verify text, code blocks, and images fit small screens.
+3. **Verify links.** Confirm internal and external links resolve.
+4. **Check metadata.** Confirm title, description, and tags are accurate.
+5. **Deploy.** Push your changes to trigger the Cloudflare Pages build.
 
-Your blog post will automatically appear in the posts listing and be included in your site's RSS feed and sitemap.
+Published posts appear in the blog index, the RSS feed, and the sitemap.

@@ -50,11 +50,11 @@ export function HeaderBanner() {
         )}
         <div className="absolute top-0 right-0 bottom-0 left-0 z-10 h-full w-full dark:text-white text-black">
           <div className="mx-10 mt-12 flex h-full flex-col">
-            <h2 className="text-2xl md:text-4xl">who am i?</h2>
+            <h2 className="text-2xl md:text-4xl">Who am I?</h2>
             <p className="text-sm md:text-base">
-              well, just say, i'm a software engineer or a programmer, whatever
-              you want to call it. But that's not really what i am, it's just
-              what i do.
+              Let&apos;s say I&apos;m a software engineer or a programmer,
+              whatever you want to call it. That is not who I am. It is just
+              what I do.
             </p>
           </div>
         </div>

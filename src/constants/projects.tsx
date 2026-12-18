@@ -13,16 +13,16 @@ export interface ProjectItem {
 }
 
 export const productionProjectMetaData = {
-  title: "production projects.",
+  title: "Production projects",
   description:
-    "production projects are the projects that I have worked on that are currently being used by users. these projects are a testament to my ability to not only create but also maintain and improve software that serves real-world needs.",
+    "Production projects are systems I built and maintain that are running for real users.",
 };
 
 export const productionProjects: ProjectItem[] = [
   {
     title: "VTI Workplace",
     description:
-      "The all-in-one social media platform for enterprises, that combines chat, video, groups and more, to enhance communication and collaboration within organizations.",
+      "An enterprise social media platform with chat, video, and groups for internal company communication.",
     imageId: "/images/workplace.jpg",
     badge: [
       <Badge key="Workplace">Workplace</Badge>,
@@ -33,7 +33,7 @@ export const productionProjects: ProjectItem[] = [
   {
     title: "VCopilot",
     description:
-      "An AI-powered coding assistant that provides code suggestions, planning, and automate development workflows. It understands your entire codebase and can work across multiple files and tools to get things done.",
+      "An AI coding assistant that suggests code, plans tasks, and automates development workflows. It reads your codebase and edits across multiple files and tools.",
     imageId: "/images/copilot.png",
     badge: [
       <Badge key="ai">AI</Badge>,
@@ -44,7 +44,7 @@ export const productionProjects: ProjectItem[] = [
   {
     title: "Vlearning",
     description:
-      "A learning platform used internally at VTI for training and development. It provides a comprehensive guides, best practices, projects and interactive learning roadmaps to help employees grow their skills.",
+      "An internal learning platform used at VTI for employee training. It includes guides, sample projects, and learning roadmaps.",
     imageId: "/images/e-learning.jpg",
     badge: [
       <Badge key="learning">Learning</Badge>,
@@ -55,16 +55,16 @@ export const productionProjects: ProjectItem[] = [
 ];
 
 export const sideProjectMetaData = {
-  title: "side projects.",
+  title: "Side projects",
   description:
-    "side projects are a playground for my creativity and a testament to my passion for software development. these projects, often born out of curiosity and a desire to solve problems, allow me to explore new technologies and ideas without the constraints of production-level polish.",
+    "Side projects are small tools and experiments I build to learn new technologies and test ideas outside production work.",
 };
 
 export const sideProjects: ProjectItem[] = [
   {
     title: "Personal Portfolio Website",
     description:
-      "My personal portfolio website built with Next.js, showcasing my projects, skills, and sharing my software development journey.",
+      "My personal portfolio website built with Next.js to list my projects, skills, and blog posts.",
     imageId: "/images/portfolio.png",
     badge: [
       <Badge key="portfolio">Portfolio</Badge>,
@@ -76,7 +76,7 @@ export const sideProjects: ProjectItem[] = [
   {
     title: "Ebook Reader App",
     description:
-      "An Android eBook reader app built with Java and Firebase, allowing users to read and manage their eBook collection. This is a school project that got me into mobile development",
+      "An Android eBook reader app built with Java and Firebase where users can read and manage their eBook collection. This school project got me into mobile development.",
     imageId: "/images/ebook-app.webp",
     badge: [
       <Badge key="ebook">eBook</Badge>,

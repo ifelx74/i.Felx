@@ -1,11 +1,11 @@
 <table width="100%">
   <tr>
     <td align="left" width="120">
-      <img src="public/icons/felix.png" alt="My signature avatar " width="100" />
+      <img src="public/icons/felix.png" alt="Felix avatar" width="100" />
     </td>
     <td align="right">
       <h1>Personal Website</h1>
-      <h3 style="margin-top: -10px;">Yet another porfolio</h3>
+      <h3 style="margin-top: -10px;">Yet another portfolio</h3>
     </td>
   </tr>
 </table>
@@ -13,13 +13,13 @@
 
 ## Introduction
 
-Simple portfolio build with Nextjs and Shadcn UI. deployed on cloudflare pages.
+Personal portfolio built with Next.js and shadcn/ui, deployed on Cloudflare Pages.
 
 ## Features
 
 Anything that a normal porfolio has. 🤗
 
-## Tech Stack
+## Tech stack
 
 - Next.js 16
 - React 19

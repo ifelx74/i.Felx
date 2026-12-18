@@ -25,14 +25,14 @@ export const attributes: Attribute = [
         label: "hexaa.sh",
         url: "https://hexaa.sh/",
         description:
-          "big thanks to hexaa for open-sourcing his work and inspiring me to create my own portfolio. hexaa is a personal website that this portfolio followed closely in terms of design and layout.",
+          "Thanks to hexaa for open-sourcing his work. This portfolio follows the layout and design of hexaa.sh closely.",
       },
       {
         type: "inspiration",
         label: "kamranahmed.info",
         url: "https://kamranahmed.info/",
         description:
-          "kamran's personal website has been a significant source of inspiration for me in terms of work experience presentation",
+          "Kamran's personal website inspired how I present my work experience.",
       },
     ],
   },
@@ -44,21 +44,21 @@ export const attributes: Attribute = [
         label: "next.js",
         url: "https://nextjs.org/",
         description:
-          "i don't really like next.js, but  i give it a try this time",
+          "I do not usually like Next.js, but I gave it a try for this site.",
       },
       {
         type: "showcase",
         label: "fumadocs",
         url: "https://fumadocs.dev",
         description:
-          "well, the main reason why i choose nextjs since fumadocs just look so damn good.",
+          "The main reason I chose Next.js is that Fumadocs looks great.",
       },
       {
         type: "showcase",
         label: "tailwindcss",
         url: "https://tailwindcss.com/",
         description:
-          "i have been using tailwindcss for a long time now, and don't see myself switching to other css framework in the near future. but yes, you can not drop vanilla css",
+          "I have used Tailwind CSS for a long time and do not plan to switch to another CSS framework soon. Even so, you still need vanilla CSS.",
       },
     ],
   },
@@ -70,7 +70,7 @@ export const attributes: Attribute = [
         label: "shadcn-ui",
         url: "https://shadcn.com/",
         description:
-          "if you hate on it, c'mon just give it a try. probably the easiest and most flexible UI library that i've ever used",
+          "If you dislike it, give it a try anyway. It is the easiest and most flexible UI library I have used.",
       },
     ],
   },

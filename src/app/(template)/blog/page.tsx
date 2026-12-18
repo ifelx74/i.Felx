@@ -58,7 +58,10 @@ export default function BlogPage() {
                     </span>
                   ))}
                   {post.data.tags && post.data.tags.length > 2 && (
-                    <Badge>+ {post.data.tags.length - 2} tags</Badge>
+                    <Badge>
+                      + {post.data.tags.length - 2}{" "}
+                      {post.data.tags.length - 2 === 1 ? "tag" : "tags"}
+                    </Badge>
                   )}
                 </span>
                 <p className="mt-auto text-brand text-xs">

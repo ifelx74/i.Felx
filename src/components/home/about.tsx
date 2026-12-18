@@ -15,9 +15,8 @@ export default function AboutSection() {
           <div className="py-24 xl:max-w-7/11">
             <h1 className="text-lg md:text-5xl mb-4">Hi there,</h1>
             <p>
-              i&apos;m a software developer from Vietnam. And for my real name,
-              I&apos;m sure you will find it difficult to pronounce so just call
-              me{" "}
+              I&apos;m a software developer from Vietnam. As for my real name,
+              it&apos;s hard to pronounce, so just call me{" "}
               <Tooltip>
                 <TooltipTrigger
                   render={
@@ -25,21 +24,17 @@ export default function AboutSection() {
                   }
                 />
                 <TooltipContent>
-                  <p>trust me, it&apos;s easier this way 😉</p>
+                  <p>It&apos;s easier this way.</p>
                 </TooltipContent>
               </Tooltip>
-              . i love building things and constantly learning and exploring new
-              technologies to stay up-to-date with the latest trends in the
-              industry.
+              . I like building software and learning new technologies.
             </p>
             <br />
             <p>
-              i start my journey thinking being a frontend developer is all i
-              want to do. Till i discovered the magic behind the scenes (server
-              infrastructure, system design, ...). and guess what? now i do
-              full-stack development and i love it. i enjoy the process of
-              building and learning new things, and i am always looking for new
-              challenges to push myself to grow as a developer.
+              I started out thinking frontend development was all I wanted to
+              do, until I got into server infrastructure and system design. Now
+              I work as a full-stack developer, and I enjoy building across the
+              whole stack.
             </p>
           </div>
           <div className="relative mx-auto mb-2 flex w-full max-w-sm items-center justify-center md:mb-6 lg:mb-12 xl:mb-0">
@@ -51,8 +46,8 @@ export default function AboutSection() {
               </p>
               <br />
               <p>
-                Yeah we spend 6 hours to automate a 5 minutes task, but it is
-                fun and rewarding. right? right.
+                We spend 6 hours automating a 5-minute task, and it is fun and
+                rewarding. Right? Right.
               </p>
               <Link
                 href="/about"

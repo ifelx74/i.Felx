@@ -99,9 +99,8 @@ export const skillsContent: Record<
     element: (
       <div className="flex flex-col gap-6">
         <p className="text-muted-foreground">
-          Crafting responsive and interactive user interfaces with modern web
-          technologies. Specializing in React ecosystem and component-driven
-          architecture.
+          I build responsive user interfaces using the React ecosystem and
+          component-driven architecture.
         </p>
         <LanguagesTools
           items={frontendTools}
@@ -116,9 +115,8 @@ export const skillsContent: Record<
     element: (
       <div className="flex flex-col gap-6">
         <p className="text-muted-foreground">
-          Building scalable server-side applications and APIs with Node.js.
-          Experience with both SQL and NoSQL databases, focusing on performance
-          and security.
+          I build server-side applications and APIs with Node.js, working with
+          both SQL and NoSQL databases.
         </p>
         <LanguagesTools items={backendTools} className="justify-center" />
       </div>
@@ -129,9 +127,8 @@ export const skillsContent: Record<
     element: (
       <div className="flex flex-col gap-6">
         <p className="text-muted-foreground">
-          Deploying and managing applications in the cloud. Familiar with AWS
-          services, containerization with Docker, and CI/CD pipelines for
-          streamlined development workflows.
+          I deploy and manage applications in the cloud using Docker containers,
+          Google Cloud, and CI/CD pipelines.
         </p>
         <LanguagesTools
           items={cloudTools}
@@ -146,8 +143,8 @@ export const skillsContent: Record<
     element: (
       <div className="flex flex-col gap-6">
         <p className="text-muted-foreground">
-          Developing cross-platform mobile applications. Experience with modern
-          frameworks for iOS and Android development.
+          I build cross-platform mobile applications for iOS and Android using
+          React Native and Expo.
         </p>
         <LanguagesTools
           items={mobileTools}
