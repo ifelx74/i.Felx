@@ -1,6 +1,6 @@
-import { PlusSeparator } from "../ui/plus-separator";
-import { pages, socials } from "@/constants/footer";
 import Link from "next/link";
+import { pages, socials } from "@/constants/footer";
+import { PlusSeparator } from "../ui/plus-separator";
 
 export default function Footer() {
   return (
@@ -77,7 +77,7 @@ export default function Footer() {
           <p className="max-w-[60%] text-2xs text-muted-foreground leading-3">
             This website is available on{" "}
             <Link
-              href="https://github.com/quangnguyenswe/i.Felx"
+              href="https://github.com/ifelx74/i.Felx"
               className="underline transition-colors hover:text-primary"
             >
               GitHub

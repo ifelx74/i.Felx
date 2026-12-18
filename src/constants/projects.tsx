@@ -70,7 +70,7 @@ export const sideProjects: ProjectItem[] = [
       <Badge key="portfolio">Portfolio</Badge>,
       <Badge key="personal">Personal</Badge>,
     ],
-    repo: "https://github.com/quangnguyenswe/i.Felx",
+    repo: "https://github.com/ifelx74/i.Felx",
     link: "https://ifelx.pages.dev",
   },
   {
@@ -83,7 +83,7 @@ export const sideProjects: ProjectItem[] = [
       <Badge key="android">Android</Badge>,
       <Badge key="firebase">Firebase</Badge>,
     ],
-    repo: "https://github.com/quangnguyenswe/EbookReaderApp",
+    repo: "https://github.com/ifelx74/EbookReaderApp",
     unmaintained: true,
-  }
+  },
 ];

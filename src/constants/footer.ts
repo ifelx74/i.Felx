@@ -1,6 +1,6 @@
-import { GitHubIcon } from "@/icons/GithubIcon";
-import { LinkedInIcon } from "@/icons/LinkedinIcon";
+import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
 import { AtSign } from "lucide-react";
+import { LinkedInIcon } from "@/icons/LinkedinIcon";
 
 export const socials = [
   {
@@ -10,13 +10,18 @@ export const socials = [
   },
   {
     name: "GitHub",
-    href: "https://github.com/quangnguyenswe",
-    icon: GitHubIcon,
+    href: "https://github.com/ifelx74",
+    icon: SiGithub,
   },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/quangnguyenduy03/",
     icon: LinkedInIcon,
+  },
+  {
+    name: "X (Twitter)",
+    href: "https://x.com/ifelx74",
+    icon: SiX,
   },
 ];
 
@@ -30,7 +35,5 @@ export const pages = {
     { name: "home", href: "/" },
     { name: "work", href: "/work" },
   ],
-  meta: [
-    { name: "sitemap", href: "/sitemap.xml" },
-  ],
+  meta: [{ name: "sitemap", href: "/sitemap.xml" }],
 };
