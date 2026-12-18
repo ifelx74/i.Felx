@@ -32,6 +32,5 @@ export const pages = {
   ],
   meta: [
     { name: "sitemap", href: "/sitemap.xml" },
-    { name: "attribute", href: "/attribute" },
   ],
 };

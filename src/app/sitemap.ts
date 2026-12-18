@@ -30,11 +30,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: baseUrl("/attribute"),
-      lastModified: new Date("2026-04-25"),
-      changeFrequency: "yearly",
-      priority: 0.1,
-    },
   ];
 }
