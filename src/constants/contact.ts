@@ -1,5 +1,5 @@
 import { LinkedInIcon } from "@/icons/LinkedinIcon";
-import { SiDiscord, SiFacebook, SiReddit, type IconType } from "@icons-pack/react-simple-icons";
+import { SiX, type IconType } from "@icons-pack/react-simple-icons";
 import { Mail, type LucideIcon } from "lucide-react";
 
 export type InfoCard = {
@@ -24,9 +24,9 @@ export const contacts: (InfoCard & {
     link: "mailto:felxnguyen03@proton.me",
   },
   {
-    name: "reddit",
-    contact: "u/Far-Motor908",
-    icon: SiReddit,
-    link: "https://www.reddit.com/u/Far-Motor908",
+    name: "(twitter)",
+    contact: "ifelx74",
+    icon: SiX,
+    link: "https://x.com/ifelx74",
   },
 ];
