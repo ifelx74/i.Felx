@@ -126,34 +126,21 @@ async function generateOpenGraph(
 
 await generateBlogOpenGraph();
 
-function getBlogTemplate({ title, description }) {
+function getBlogTemplate({ title }) {
   const bgImage = OG_BACKGROUND_IMAGE_DATA_URL;
   const avatarImage = OG_AVATAR_IMAGE_DATA_URL;
 
-  // Calculate text sizing based on length
   const titleText = typeof title === "string" ? title : "";
-  const descText = typeof description === "string" ? description : "";
 
-  // Title sizing: scale down for longer titles
+  // Title sizing: scale down for longer titles so the full title fits cleanly
   const titleLength = titleText.length;
   let titleSize = "84px";
 
-  if (titleLength > 45) titleSize = "60px";
-  else if (titleLength > 35) titleSize = "68px";
+  if (titleLength > 80) titleSize = "48px";
+  else if (titleLength > 60) titleSize = "52px";
+  else if (titleLength > 45) titleSize = "64px";
+  else if (titleLength > 35) titleSize = "72px";
   else if (titleLength > 25) titleSize = "76px";
-
-  // Description sizing
-  const descLength = descText.length;
-  let descSize = "28px";
-  if (descLength > 140) descSize = "18px";
-  else if (descLength > 80) descSize = "22px";
-
-  // Truncate text if too long (approximate 2 lines)
-  const maxTitleChars = titleLength > 60 ? 60 : titleLength > 40 ? 80 : 100;
-  const maxDescChars = 150;
-
-  const truncatedTitle = truncateAtWord(titleText, maxTitleChars);
-  const truncatedDesc = truncateAtWord(descText, maxDescChars);
 
   return html`<div tw="flex flex-col w-full h-full text-white bg-[rgb(10,10,10)] relative">
       <img src="${bgImage}" tw="absolute top-0 left-0 w-full h-full" alt="" />
@@ -184,40 +171,19 @@ function getBlogTemplate({ title, description }) {
       </header>
 
       <main
-        tw="flex flex-col justify-center items-center flex-1 px-32 py-12 w-full -mt-8"
+        tw="flex flex-col justify-center items-center flex-1 px-20 py-16 w-full"
         style={{ gap: "0px" }}
       >
         <h1
           tw="font-semibold text-center text-[${titleSize}]"
           style={{
-            lineHeight: 1.1,
-            maxHeight: "210px",
-            overflow: "hidden",
+            lineHeight: 1.15,
           }}
         >
-          ${truncatedTitle || title}
+          ${titleText}
         </h1>
-        <p
-          tw="text-gray-300 text-center mt-12 text-[${descSize}]"
-          style={{
-            lineHeight: 1.3,
-            maxHeight: "62px",
-            overflow: "hidden",
-          }}
-        >
-          ${truncatedDesc || description}
-        </p>
       </main>
     </div> `;
-}
-
-function truncateAtWord(text, maxChars) {
-  if (text.length <= maxChars) return text;
-
-  const truncated = text.slice(0, maxChars);
-  const lastSpace = truncated.lastIndexOf(" ");
-
-  return lastSpace > 0 ? truncated.slice(0, lastSpace) + "…" : truncated + "…";
 }
 
 function unescapeHtml(html) {
