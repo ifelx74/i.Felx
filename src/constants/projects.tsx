@@ -62,6 +62,19 @@ export const sideProjectMetaData = {
 
 export const sideProjects: ProjectItem[] = [
   {
+    title: "Nanoboard",
+    description:
+      "An open-source, local-first task manager with Kanban boards, an infinite whiteboard, calendar, and sticky notes. All data stays in your browser via IndexedDB.",
+    imageId: "/images/nanoboard.jpg",
+    badge: [
+      <Badge key="local-first">Local-First</Badge>,
+      <Badge key="productivity">Productivity</Badge>,
+      <Badge key="open-source">Open Source</Badge>,
+    ],
+    repo: "https://github.com/ifelx74/nanoboard",
+    link: "https://nanoboard.fyi",
+  },
+  {
     title: "Personal Portfolio Website",
     description:
       "My personal portfolio website built with Next.js to list my projects, skills, and blog posts.",
